@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowNote - Messagerie</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef8ff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: auto;
+      background: white;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      color: #006b9f;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      color: #5d6d7e;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 12px;
+      border: 1px solid #c9d6df;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: #0099cc;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #007faa;
+    }
+
+    .sent {
+      margin-top: 25px;
+      padding: 15px;
+      border-radius: 14px;
+      background: #e8fff3;
+      border: 1px solid #8ee0b2;
+      display: none;
+    }
+
+    .message-card {
+      margin-top: 15px;
+      background: #f5fbff;
+      border-radius: 14px;
+      padding: 15px;
+      border: 1px solid #d4edf8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <h1>FlowNote 🐦</h1>
+    <p class="subtitle">Messagerie scolaire</p>
+
+    <label>Destinataire</label>
+    <select id="recipient">
+      <option>Administration</option>
+    </select>
+
+    <label>Sujet</label>
+    <input id="subject" type="text" placeholder="Ex : Absence, question, document..." />
+
+    <label>Message</label>
+    <textarea id="message" placeholder="Écrivez votre message ici..."></textarea>
+
+    <button onclick="sendMessage()">Envoyer à l'administration</button>
+
+    <div id="sentBox" class="sent">
+      ✅ Message envoyé dans FlowNote.
+    </div>
+
+    <div id="messagePreview"></div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const recipient = document.getElementById("recipient").value;
+      const subject = document.getElementById("subject").value;
+      const message = document.getElementById("message").value;
+
+      if (!subject || !message) {
+        alert("Merci de remplir le sujet et le message.");
+        return;
+      }
+
+      document.getElementById("sentBox").style.display = "block";
+
+      document.getElementById("messagePreview").innerHTML = `
+        <div class="message-card">
+          <strong>À : ${recipient}</strong><br>
+          <strong>Sujet : ${subject}</strong>
+          <p>${message}</p>
+          <small>Statut : envoyé localement pour la démo</small>
+        </div>
+      `;
+
+      document.getElementById("subject").value = "";
+      document.getElementById("message").value = "";
+    }
+  </script>
+
+</body>
+</html>
